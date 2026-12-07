@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плагиат в научных статьях</title>
+<style>
+:root{
+  --red:#9E2B13; --red2:#C0441F; --orange:#E07B24; --amber:#F2A541;
+  --cream:#FBF1E8; --sand:#F4E2D3; --ink:#2B1A14; --muted:#6E5A50; --ok:#3E8E5A; --line:#E4CBB8;
+}
+@page{size:1080px 3660px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{width:1080px;margin:0 auto;background:var(--cream)}
+header{background:var(--red);color:#fff;padding:56px 64px 48px;position:relative;overflow:hidden}
+header .tag{display:inline-block;background:var(--amber);color:var(--ink);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:4px}
+header h1{font-size:58px;line-height:1.05;margin:18px 0 14px;font-weight:800;letter-spacing:-.01em}
+header p{font-size:21px;line-height:1.4;max-width:760px;opacity:.92}
+header .big{position:absolute;right:-30px;top:-40px;font-size:340px;font-weight:900;color:rgba(255,255,255,.07);line-height:1}
+section{padding:40px 64px 8px}
+h2{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;color:var(--red);margin-bottom:20px}
+h2 .n{flex:none;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:14px;padding:24px 28px;border:1px solid var(--line)}
+.def{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.def blockquote{font-size:22px;line-height:1.45;font-style:italic}
+.def cite{display:block;margin-top:12px;font-size:15px;color:var(--muted);font-style:normal}
+.law{background:var(--red2);color:#fff;border:none;display:flex;flex-direction:column;justify-content:center}
+.law b{font-size:40px;display:block;line-height:1}
+.law span{font-size:18px;margin-top:8px;line-height:1.35}
+.contract{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.contract .card{padding:20px 22px}
+.contract .ic{font-size:30px;margin-bottom:8px}
+.contract p{font-size:17px;line-height:1.4}
+.lead{font-size:18px;color:var(--muted);margin-bottom:14px;line-height:1.4}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pill{border-radius:12px;padding:16px 18px;color:#fff}
+.pill b{font-size:21px;display:block;margin-bottom:6px}
+.pill span{font-size:16px;line-height:1.35;display:block}
+.p1{background:var(--red)}.p2{background:var(--orange)}.p3{background:var(--red2)}.p4{background:#B5651D}
+.types h3{font-size:19px;color:var(--ink)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.form{background:#fff;border-left:6px solid var(--orange);border-radius:10px;padding:16px 18px;font-size:17px;line-height:1.35}
+.form b{display:block;color:var(--red);font-size:18px;margin-bottom:4px}
+.self{margin-top:16px;background:var(--sand);border-radius:12px;padding:18px 22px;font-size:17px;line-height:1.45}
+.self b{color:var(--red)}
+.tree{background:#fff;border-radius:14px;border:1px solid var(--line);padding:16px}
+.tree svg{display:block;width:100%;height:auto}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tech div{background:#fff;border-radius:12px;padding:16px;text-align:center;border:2px solid var(--amber)}
+.tech b{display:block;font-size:20px;color:var(--red)}
+.tech span{font-size:15px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+.warn{margin-top:12px;background:var(--red);color:#fff;border-radius:12px;padding:16px 18px;font-size:17px;line-height:1.4}
+.check{list-style:none}
+.check li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;padding:10px 0;border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:none}
+.box{flex:none;width:24px;height:24px;border:3px solid var(--ok);border-radius:5px;margin-top:1px;position:relative}
+.box:after{content:"";position:absolute;left:5px;top:0;width:7px;height:13px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse;font-size:17px;background:#fff;border-radius:12px;overflow:hidden}
+th{background:var(--orange);color:#fff;text-align:left;padding:12px 16px;font-size:16px}
+td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top}
+td code{font-family:Consolas,monospace;background:var(--sand);padding:2px 6px;border-radius:4px;color:var(--red);font-size:16px;white-space:nowrap}
+.note{font-size:15px;color:var(--muted);margin-top:10px}
+.svc{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.svc .card h3{font-size:19px;margin-bottom:8px;color:var(--red)}
+.svc .card p{font-size:17px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{background:var(--sand);border-radius:20px;padding:6px 12px;font-size:16px}
+footer{margin-top:36px;background:var(--ink);color:#E9DCD3;padding:28px 64px;font-size:14px;line-height:1.5}
+footer b{color:#fff}
+</style></head><body>
+<div class="poster">
+
+<header>
+  <div class="big">©</div>
+  <span class="tag">Академическое письмо · модуль 7</span>
+  <h1>Плагиат в научных статьях:<br>что это и как его избежать</h1>
+  <p>Честность — главное качество научного текста наряду с ясностью, лаконичностью, точностью и целостностью.</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>Что такое плагиат</h2>
+  <div class="def">
+    <div class="card">
+      <blockquote>Присвоение чужих идей, методов или текста без указания автора — с намерением выдать их за свои.</blockquote>
+      <cite>По определению American Association of University Professors (1989)</cite>
+    </div>
+    <div class="card law"><b>ст. 146 УК РФ</b><span>Плагиат — нарушение авторских прав: административная и уголовная ответственность</span></div>
+  </div>
+  <p class="lead" style="margin-top:22px">Научный текст — это <b>негласный договор</b> между автором и читателем:</p>
+  <div class="contract">
+    <div class="card"><div class="ic">✍️</div><p>Читатель уверен, что автор — <b>единственный автор</b> своего текста</p></div>
+    <div class="card"><div class="ic">🔖</div><p>Всё заимствованное <b>явно обозначено</b> как заимствованное</p></div>
+    <div class="card"><div class="ic">🎯</div><p>Чужие идеи переданы <b>максимально точно</b></p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Виды плагиата</h2>
+  <div class="types">
+    <div>
+      <h3>По намерению</h3>
+      <div class="pair">
+        <div class="pill p1"><b>Намеренный</b><span>осознанное присвоение чужих идей или текста</span></div>
+        <div class="pill p2"><b>Случайный</b><span>ошибки цитирования и неточные ссылки</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>По объекту</h3>
+      <div class="pair">
+        <div class="pill p3"><b>Плагиат идей</b><span>чужие теории, гипотезы, выводы — без ссылки, даже с изменениями</span></div>
+        <div class="pill p4"><b>Плагиат текста</b><span>копирование фрагмента без кавычек и без указания автора</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Что считается плагиатом</h2>
+  <div class="forms">
+    <div class="form"><b>Дословное копирование</b>текст без кавычек и ссылки</div>
+    <div class="form"><b>Компиляция (patchwork)</b>склейка фрагментов из разных источников</div>
+    <div class="form"><b>Некорректный пересказ</b>замена слов синонимами при сохранении структуры</div>
+    <div class="form"><b>Цитата без ссылки</b>кавычки есть, источника нет</div>
+    <div class="form"><b>Присвоение общего</b>единоличное использование результатов совместной работы</div>
+    <div class="form"><b>Дословный перевод</b>иноязычный текст без кавычек, автора и оригинала</div>
+  </div>
+  <div class="self"><b>Самоплагиат</b> — повторное использование собственных опубликованных текстов или данных без указания на первую публикацию. Если материал уже был в статье, докладе или в интернете, об этом нужно сообщить редактору и читателю.</div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Проверь себя: это плагиат?</h2>
+  <div class="tree">
+  <svg viewBox="0 0 950 490" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9E2B13"/></marker></defs>
+    <g stroke="#9E2B13" stroke-width="2.5" fill="none" marker-end="url(#a)">
+      <path d="M475,62 L475,80 L230,80 L230,108"/>
+      <path d="M475,62 L475,80 L720,80 L720,108"/>
+      <path d="M230,168 L230,186 L120,186 L120,226"/>
+      <path d="M230,168 L230,186 L340,186 L340,226"/>
+      <path d="M720,168 L720,186 L610,186 L610,226"/>
+      <path d="M720,168 L720,186 L830,186 L830,226"/>
+      <path d="M340,292 L340,330"/>
+      <path d="M830,292 L830,330"/>
+    </g>
+    <g font-size="15" font-weight="700" fill="#6E5A50">
+      <text x="300" y="74">ДА</text><text x="610" y="74">НЕТ</text>
+      <text x="140" y="180">ДА</text><text x="290" y="180">НЕТ</text>
+      <text x="630" y="180">ДА</text><text x="780" y="180">НЕТ</text>
+    </g>
+    <rect x="300" y="8" width="350" height="54" rx="27" fill="#E07B24"/>
+    <text x="475" y="42" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Это мои собственные слова?</text>
+    <rect x="95" y="110" width="270" height="58" rx="12" fill="#fff" stroke="#E07B24" stroke-width="2.5"/>
+    <text x="230" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#2B1A14">И идея тоже моя?</text>
+    <rect x="555" y="110" width="330" height="58" rx="12" fill="#fff" stroke="#E07B24" stroke-width="2.5"/>
+    <text x="720" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#2B1A14">Текст в кавычках</text>
+    <text x="720" y="157" text-anchor="middle" font-size="17" font-weight="700" fill="#2B1A14">или оформлен как цитата?</text>
+    <rect x="30" y="228" width="180" height="64" rx="12" fill="#3E8E5A"/>
+    <text x="120" y="256" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Не плагиат</text>
+    <text x="120" y="278" text-anchor="middle" fill="#fff" font-size="14">собственный вклад</text>
+    <rect x="240" y="228" width="200" height="64" rx="12" fill="#F2A541"/>
+    <text x="340" y="256" text-anchor="middle" fill="#2B1A14" font-size="17" font-weight="700">Это пересказ</text>
+    <text x="340" y="278" text-anchor="middle" fill="#2B1A14" font-size="14">чужой идеи</text>
+    <rect x="520" y="228" width="180" height="64" rx="12" fill="#3E8E5A"/>
+    <text x="610" y="256" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Цитата</text>
+    <text x="610" y="278" text-anchor="middle" fill="#fff" font-size="14">оформлена верно</text>
+    <rect x="730" y="228" width="200" height="64" rx="12" fill="#C0441F"/>
+    <text x="830" y="256" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Это плагиат!</text>
+    <text x="830" y="278" text-anchor="middle" fill="#fff" font-size="14">возьми текст в кавычки</text>
+    <rect x="240" y="332" width="200" height="50" rx="12" fill="#fff" stroke="#F2A541" stroke-width="2.5"/>
+    <text x="340" y="363" text-anchor="middle" font-size="16" font-weight="700" fill="#2B1A14">Укажи автора идеи</text>
+    <rect x="730" y="332" width="200" height="50" rx="12" fill="#fff" stroke="#C0441F" stroke-width="2.5"/>
+    <text x="830" y="363" text-anchor="middle" font-size="16" font-weight="700" fill="#2B1A14">Оформи как цитату</text>
+    <path d="M340,382 L340,410" stroke="#9E2B13" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+    <path d="M610,292 L610,410" stroke="#9E2B13" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+    <path d="M830,382 L830,444 L654,444" stroke="#9E2B13" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+    <rect x="300" y="412" width="350" height="64" rx="32" fill="#9E2B13"/>
+    <text x="475" y="440" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">И в любом случае:</text>
+    <text x="475" y="463" text-anchor="middle" fill="#fff" font-size="16">ссылка в тексте + список литературы</text>
+  </svg>
+  </div>
+  <p class="note">Схема по мотивам «A General Guide to Understanding Written Plagiarism» (EasyBib; Indiana University Bloomington).</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Как избежать плагиата</h2>
+  <div class="how">
+    <div>
+      <p class="lead">Техники работы с научной литературой:</p>
+      <div class="tech">
+        <div><b>Обобщение</b><span>сводим идеи нескольких авторов</span></div>
+        <div><b>Сравнение</b><span>сопоставляем позиции</span></div>
+        <div><b>Оценка</b><span>аргументированно оцениваем чужие идеи</span></div>
+        <div><b>Цитирование</b><span>оформляем по правилам</span></div>
+      </div>
+      <div class="warn">⚠️ Лучше совсем отказаться от перефразирования и выбрать другие техники. И всегда указывать автора идеи или текста!</div>
+    </div>
+    <div class="card">
+      <p class="lead" style="margin-bottom:4px">Чек-лист автора</p>
+      <ul class="check">
+        <li><span class="box"></span>Я составил(а) список всех использованных книг, статей и сайтов</li>
+        <li><span class="box"></span>Я знаю, из какого источника взята каждая мысль</li>
+        <li><span class="box"></span>Дословные фрагменты взяты в кавычки</li>
+        <li><span class="box"></span>При обобщении чужих идей указан их автор</li>
+        <li><span class="box"></span>Сомнения в оформлении я уточнил(а) у научного руководителя</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Как оформлять ссылки (ГОСТ Р 7.0.5–2008)</h2>
+  <table>
+    <tr><th style="width:42%">Ситуация</th><th>Нумерованный список</th><th>Алфавитный список</th></tr>
+    <tr><td>Прямая цитата</td><td><code>[14, с. 236]</code></td><td><code>[Рябинин, 2008, с. 175]</code></td></tr>
+    <tr><td>Изложение мысли без цитаты</td><td><code>[12]</code></td><td><code>[Вебер, 1918]</code></td></tr>
+    <tr><td>Цитата не по первоисточнику</td><td><code>[Цит. по: 14, с. 236]</code></td><td><code>[Цит. по: Андреева, 2008, с. 236]</code></td></tr>
+    <tr><td>Несколько авторов по проблеме</td><td><code>[5; 6; 18; 21]</code></td><td><code>[Кривушин, 1998; Дамье, 2000]</code></td></tr>
+    <tr><td>Чужой рисунок, схема, таблица</td><td><code>[Привод. по: 14, с. 236]</code></td><td><code>[Привод. по: Андреева, 2005, с. 236]</code></td></tr>
+  </table>
+  <p class="note">Иностранные фамилии: в скобках и в списке литературы — в оригинале <code>[Wiley, 2010]</code>, в тексте статьи — по-русски («Дэвид Уайли»). Всегда сверяйтесь с требованиями журнала.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Сервисы проверки на плагиат</h2>
+  <div class="svc">
+    <div class="card"><h3>Тексты на русском</h3><p><b>Антиплагиат</b><br>antiplagiat.ru</p></div>
+    <div class="card"><h3>Тексты на английском</h3><p>Многие сервисы заодно проверяют языковые ошибки:</p>
+      <div class="chips"><span>SmallSEOTools</span><span>Plagiarisma</span><span>PlagTracker</span><span>Duplichecker</span><span>PaperRater</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Источники:</b> презентация «Плагиат в научно-исследовательской деятельности и как его избежать» (модуль 7); Roig M. Avoiding plagiarism, self-plagiarism, and other questionable practices: A guide to ethical writing; American Association of University Professors (1989); ГОСТ Р 7.0.5–2008; EasyBib, A General Guide to Understanding Written Plagiarism; Anti-Plagiarism Checklist (Indiana University).
+</footer>
+</div>
+</body></html>
